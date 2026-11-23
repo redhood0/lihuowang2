@@ -47,16 +47,20 @@ public class lihuowang2BackWindAttack : ModCardTemplate
     }
 
     // 造成 3 次伤害
+    //
+    // ⚠ 必须用「一次 Attack + WithHitCount(3)」这种官方写法（官方旋风斩 Whirlwind 同款），
+    //   不要写成循环里连打 3 次 Execute()：那样引擎会当成**3 次独立攻击**，
+    //   每次攻击都走一遍 BeforeAttack / AfterAttack —— 敌人在 AfterAttack 里加格挡的效果
+    //   就会插在段与段之间，后面的段被新加的格挡吃掉（实测：打深海鳗鱼时第二、三段不造成伤害）。
+    //   一次 Attack 带 3 段 = 三段伤害连续结算完，敌人才在攻击结束后触发一次加格挡。
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        for (int i = 0; i < 3; i++)
-        {
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this, cardPlay)
-                .Targeting(cardPlay.Target!)
-                .WithHitFx("vfx/vfx_flying_slash")   // 命中特效：飞斩（回风）
-                .Execute(choiceContext);
-        }
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+            .WithHitCount(3)
+            .FromCard(this, cardPlay)
+            .Targeting(cardPlay.Target!)
+            .WithHitFx("vfx/vfx_flying_slash")   // 命中特效：飞斩（回风）
+            .Execute(choiceContext);
     }
 
     // 升级：费用 1 → 0；伤害 4 → 5

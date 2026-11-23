@@ -61,8 +61,10 @@ public partial class Entry
         ModHelper.AddModelToPool(typeof(lihuowang2RelicPool), typeof(RuinedHelmet));      // 损毁头盔（稀有）
         ModHelper.AddModelToPool(typeof(lihuowang2RelicPool), typeof(Brimstone));         // 硫磺（商店）
 
-        // 火莲改为「达弗」的先古遗物：注册到达弗的初始选项里（必须在内容注册冻结之前）。
-        lihuowang2Relic_HuoLian.RegisterDarvOption();
+        // 火莲改为「达弗」的先古遗物：不打 RitsuLib 的追加式注册（那样会变成四选一），
+        // 改用补丁替换达弗的某一个普通遗物选项 —— 仍是三选一，且只在角色是李火旺时出现。
+        // 打不上只会保持官方达弗选项（内部已 try/catch + 日志），不影响其它功能。
+        DarvHuoLianOptionPatch.Apply(Logger);
 
         // 补丁：「污浊药水」原本用 `!c.IsPet` 排除宠物，而 MinionLib 的修真随从正是宠物，
         // 于是药水只伤玩家和怪物、随从毫发无损。这里把修真随从额外加进伤害目标。

@@ -32,7 +32,8 @@ public class DianranPower : ModPowerTemplate
         IconPath: $"{Entry.ResPath}/images/powers/dianran32.png",
         BigIconPath: $"{Entry.ResPath}/images/powers/dianran84.png");
 
-    // 自身回合开始：一次性结算"层数递减"的总和，然后清空层数。
+    // 自身回合开始：按层数**逐层跳伤害** —— N 层就打 N、N-1、…、1 点（6 层 = 6,5,4,3,2,1），
+    // 每打一次层数 -1，打完层数归零、能力移除。合计仍是 N*(N+1)/2。
     //
     // ⚠ 必须用 AfterSideTurnStart（官方 PoisonPower 同款），**不要**用 BeforeSideTurnStart：
     //   在"回合真正开始之前"把单位打死时，引擎还没走完死亡结算，敌人回合的行动队列会卡死
@@ -50,23 +51,33 @@ public class DianranPower : ModPowerTemplate
 
         Flash();
 
-        // 4 层 = 4+3+2+1；直接算总和一次结算，不逐层循环：
-        // 层数可能叠得很高（黑手、多张火牌、群体点燃），逐层会刷出几十上百次伤害事件与飘字。
         // 伤害标记与官方中毒一致：Unblockable（不吃格挡）+ Unpowered（也不吃力量/易伤等增伤修正）。
-        decimal total = (decimal)layers * (layers + 1) / 2m;
-        await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, total,
-            ValueProp.Unblockable | ValueProp.Unpowered, null, null);
+        // 额外加 SkipHurtAnim：不播受击后仰动画，飘字才能一层接一层快速跳出来
+        // （每次 Damage 引擎自带 0.1s/0.2s 的停顿，已经够让玩家看清数字；受击动画会把它拖慢一倍以上）。
+        const ValueProp props = ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.SkipHurtAnim;
 
-        if (Owner.IsAlive)
+        for (int remaining = layers; remaining > 0; remaining--)
         {
-            // 层数归零：移除这个能力（图标上的数字随之消失）。
-            await PowerCmd.Remove(this);
+            if (Owner.IsDead)
+                break;
+
+            await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner, remaining, props, null, null);
+
+            if (!Owner.IsAlive)
+            {
+                // 被烧死：给死亡结算/动画留时间再返回，否则同侧其它敌人的行动会卡在那一帧（官方 Poison 同款）。
+                await Cmd.CustomScaledWait(0.1f, 0.25f);
+                return;
+            }
+
+            // 图标上的层数跟着往下跳。
+            // 这里直接 SetAmount，不走 PowerCmd.ModifyAmount：后者每 -1 都要额外等 0.1s/0.25s
+            // 并刷新一次敌人意图，逐层结算会把整个"回合开始"拖成好几秒。
+            SetAmount(remaining - 1);
         }
-        else
-        {
-            // 被烧死：给死亡结算/动画留时间再返回，否则同侧其它敌人的行动会卡在那一帧（官方 Poison 同款）。
-            await Cmd.CustomScaledWait(0.1f, 0.25f);
-        }
+
+        // 层数归零：移除这个能力（图标上的数字随之消失）。
+        await PowerCmd.Remove(this);
     }
 
     // ---------- 统一施加点燃的入口 ----------

@@ -49,7 +49,7 @@ public class lihuowang2FireDefense : ModCardTemplate
     // Ignite = 神火护体每次点燃的层数（2，升级 +1 → 3）。
     protected override IEnumerable<DynamicVar> CanonicalVars => [
         new BlockVar(13m, ValueProp.Move),
-        new DynamicVar("Ignite", 2m)
+        new DynamicVar("Ignite", 1m)
     ];
 
     public lihuowang2FireDefense() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

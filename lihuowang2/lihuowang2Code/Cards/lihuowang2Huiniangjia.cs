@@ -17,7 +17,8 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace lihuowang2.Cards;
 
-// 回娘家：点燃 3 层；若敌人点燃 ≥6 层则打出重击；杀死目标时把悔恨加入牌组。
+// 回娘家：点燃 4 层；若敌人点燃 ≥6 层则打出重击（伤害 = 点燃层数 × 4）；杀死目标时把悔恨加入牌组。
+// 升级：点燃 5 层，倍率 5。
 // 类型是**攻击牌**（虽然只在点燃≥6 层时才真的造成伤害）：这样"攻击牌"相关的联动才认它
 // （例如修假能摇到只进攻击牌的附魔、按类型筛选的效果等），目标类型是单体敌人。
 [RegisterCard(typeof(lihuowang2CardPool))]
@@ -38,9 +39,11 @@ public class lihuowang2Huiniangjia : ModCardTemplate
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
-    // Magic = 点燃层数 × 伤害倍率（8，升级 +2）
+    // Ignite     = 给予的点燃层数（4，升级 +1 → 5）
+    // Multiplier = 点燃 ≥6 层时的伤害倍率（伤害 = 点燃层数 × 本值；4，升级 +1 → 5）
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Magic", 8m)
+        new DynamicVar("Ignite", 4m),
+        new DynamicVar("Multiplier", 4m)
     ];
 
     public lihuowang2Huiniangjia() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
@@ -54,15 +57,16 @@ public class lihuowang2Huiniangjia : ModCardTemplate
 
         
 
-        // 1. 点燃 3 层（黑手遗物加成已由 DianranPower 内部处理）
-        await DianranPower.ApplyIgnite(choiceContext, [target], 3m, Owner.Creature, this);
+        // 1. 点燃 Ignite 层（黑手遗物加成已由 DianranPower 内部处理）
+        await DianranPower.ApplyIgnite(choiceContext, [target], DynamicVars["Ignite"].BaseValue,
+            Owner.Creature, this);
 
-        // 2. 点燃 ≥6 层：打出一记重击（点燃层数 × Magic）
+        // 2. 点燃 ≥6 层：打出一记重击（点燃层数 × Multiplier）
         DianranPower? ignite = target.GetPower<DianranPower>();
         if (ignite == null || ignite.Amount < 6m)
             return;
 
-        decimal damage = ignite.Amount * DynamicVars["Magic"].BaseValue;
+        decimal damage = ignite.Amount * DynamicVars["Multiplier"].BaseValue;
         await DamageCmd.Attack(damage)
             .FromCard(this, cardPlay)
             .Targeting(target)
@@ -81,9 +85,10 @@ public class lihuowang2Huiniangjia : ModCardTemplate
         }
     }
 
-    // 升级：倍率 8 → 10
+    // 升级：点燃 4 → 5 层；伤害倍率 4 → 5
     protected override void OnUpgrade()
     {
-        DynamicVars["Magic"].UpgradeValueBy(2);
+        DynamicVars["Ignite"].UpgradeValueBy(1);
+        DynamicVars["Multiplier"].UpgradeValueBy(1);
     }
 }
