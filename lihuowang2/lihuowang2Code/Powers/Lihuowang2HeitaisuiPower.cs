@@ -20,12 +20,12 @@ public class Lihuowang2HeitaisuiPower : ModPowerTemplate
     // 每层每回合消耗1张手牌并抽1张牌，消耗到诅咒时获得的格挡
     private const decimal ExhaustPerLayer = 1m;
     private const decimal DrawPerLayer = 1m;
-    private const decimal BlockOnCurse = 3m;
+    private const decimal BlockOnCurse = 2m;
 
     // 类型，Buff或Debuff
     public override PowerType Type => PowerType.Buff;
     // 叠加类型：Counter 表示可叠加。每打出 1 张黑太岁牌层数 +1，
-    // 层数即 Amount，每层每回合多触发一次「抽1、消耗1、若诅咒得3格挡」。
+    // 层数即 Amount，每层每回合多触发一次「抽1、消耗1、若诅咒得2格挡」。
     public override PowerStackType StackType => PowerStackType.Counter;
 
     // 自定义图标路径。
@@ -35,7 +35,7 @@ public class Lihuowang2HeitaisuiPower : ModPowerTemplate
     );
 
     // 玩家每回合开始时触发：按层数（Amount）重复执行，每层抽1张、选1张手牌消耗，
-    // 若消耗的是诅咒则获得3点格挡
+    // 若消耗的是诅咒则获得2点格挡
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
         // 只对自己的回合生效
@@ -47,7 +47,7 @@ public class Lihuowang2HeitaisuiPower : ModPowerTemplate
         }
     }
 
-    // 单层触发流程：先从当前手牌选 1 张消耗，然后抽 1 张；若消耗的是诅咒则获得3点格挡。
+    // 单层触发流程：先从当前手牌选 1 张消耗，然后抽 1 张；若消耗的是诅咒则获得2点格挡。
     // ⚠ 顺序保持原样（选牌池 = 当前手牌，不含本层抽到的那张），只把"抽牌"改成无条件执行。
     private async Task TriggerOnce(PlayerChoiceContext choiceContext, Player player)
     {

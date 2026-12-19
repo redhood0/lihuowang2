@@ -12,7 +12,7 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace lihuowang2.Cards;
 
-// 我头呢：技能牌（普通）。
+// 我头呢：技能牌（非普通）。
 // 效果：获得 {JiaXue} 点假血（假血 = 虚拟生命池，见 Powers/JiaXuePower.cs），抽 1 张牌。
 // 升级：假血 8 → 12（+4），抽牌数不变。
 [RegisterCard(typeof(lihuowang2CardPool))]
@@ -21,7 +21,7 @@ public class lihuowang2WoTouNe : ModCardTemplate
     // 费用 / 类型 / 稀有度 / 目标
     private const int energyCost = 1;
     private const CardType type = CardType.Skill;
-    private const CardRarity rarity = CardRarity.Common;
+    private const CardRarity rarity = CardRarity.Uncommon;
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 

@@ -19,7 +19,7 @@ namespace lihuowang2.Cards;
 public class lihuowang2WangLiangBody : ModCardTemplate
 {
     // 基础耗能
-    private const int energyCost = 2;
+    private const int energyCost = 3;
     // 卡牌类型（能力牌）
     private const CardType type = CardType.Power;
     // 卡牌稀有度

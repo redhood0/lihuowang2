@@ -224,7 +224,7 @@ RitsuLib / MinionLib **都是按游戏版本分支编译的**，游戏升级后�
 
 1. **查包对应哪个游戏版本**：包里 `contentFiles/any/any/mod_manifest.json` 的 `min_game_version` 就是目标版本。
    实测对照：RitsuLib `0.5.17`→`0.111.0`、`0.6.10`→多版本包（`compat/0.107.1|0.109.0|0.110.0|0.111.0`）、
-   `0.6.13`→`0.113.0`；MinionLib `0.6.3`→`0.110.1`、`0.7.0`→`0.113.0`。
+   `0.6.13`→`0.113.0`、`0.6.23`→`0.114.0`；MinionLib `0.6.3`→`0.110.1`、`0.7.0`→`0.113.0`、`0.7.1`→`0.114.0`。
    查最新版：`https://api.nuget.org/v3-flatcontainer/<包id小写>/index.json`，再下 `.nupkg` 解开看上面那个 json。
 2. **要同步改三处**：`.csproj` 的 `PackageReference` 版本、`lihuowang2.json` 的
    `dependencies[STS2-RitsuLib].version`（构建 target 会自动同步）与 `MinionLib.min_version`（要手改）、
@@ -238,6 +238,11 @@ RitsuLib / MinionLib **都是按游戏版本分支编译的**，游戏升级后�
 5. **别把别人的 mod 故障当成自己的**：`BaseLib` v3.4.7/v3.4.8 引用了 STS2 0.113.0 已删除的
    `MegaCrit.Sts2.Core.Models.SingletonModel`（0.113 的 `sts2.dll` 里搜不到该类型名，改成了 `RunModel`），
    整包 `TypeLoadException` → 依赖它的 mod（QuickRestart 等）全挂；本模组不依赖 BaseLib，manifest 里也没写。
+6. ⚠ **RitsuLib `0.6.13` 有联机托管动作回归，绝不能再用**（Issue #126，`0.6.14` 修复，`0.6.23` 已包含）：
+   `RitsuLibManagedNetActions` 走的 `SendMessage<ManagedNetActionCarrier>` 补丁在 JIT 分层编译内联后不再命中，联机玩几百条动作后
+   请求会抛 `KeyNotFoundException: 'STS2-RitsuLib.Runtime.ManagedNetActionCarrier'` 静默失败；**单人不受影响**（不序列化动作），
+   表现为"右键遗物/右键能力联机用不了、重启游戏短暂恢复"。所以 RitsuLib 版本必须 ≥ `0.6.14`（当前 `0.6.23`）。
+   RitsuLib 的 `affects_gameplay = false`，游戏联机握手只校验它的 ID 不校验版本，两端版本不一致不会拦连接，只会让 sidecar 能力同步静默失效。
 
 ## 备忘：回合制的"结算型能力"必须用 `AfterSideTurnStart`，不能用 `BeforeSideTurnStart`（**踩过坑**）
 

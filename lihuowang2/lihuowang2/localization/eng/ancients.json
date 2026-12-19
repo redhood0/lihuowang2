@@ -4,6 +4,13 @@
   "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient": "[sine]I do not watch. I set things down; whoever picks them up carries their weight. Choose - and do not complain that it is heavy.[/sine]",
   "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient.sfx": "event:/sfx/npcs/neow/neow_welcome",
 
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.ancient": "[sine]...Still... mad... good...\n...keep... holding...[/sine]",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.next": "Continue",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.ancient.sfx": "event:/sfx/npcs/neow/neow_welcome",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-1r.char": "Cut the chatter. Give me the power",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-1r.next": "Continue",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-2r.ancient": "[sine]...Off you go...[/sine]",
+
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient": "Oh? You've come back to the tower too. Is your head feeling any better?",
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.next": "Reply",
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.char": "I'm not sick!",
@@ -19,7 +26,9 @@
   "OROBAS.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char.disabled": "Suit yourself. I have cut myself plenty of times before. (Li Huowang line, unused)",
 
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient": "Come here, little Daoist. I have a gift for you. But before that - take that red bamboo slip farther away.",
+  "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.next": "Continue",
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient.sfx": "event:/sfx/npcs/nonupeipe/nonupeipe_giggle",
+  "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient": "Bring out the one in your belly. I have a trinket prepared for her.",
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char.disabled": "Why back off so far? All I have on me is one bamboo slip. (Li Huowang line, unused)",
 
   "TANX.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char": "Another performer. You people just love watching others dance.",

@@ -8,7 +8,7 @@
   "LIHUOWANG2_CARD_LIHUOWANG2_BITE.title": "Bite",
   "LIHUOWANG2_CARD_LIHUOWANG2_BITE.description": "Deal {Damage:diff()} damage.\nIf you are in [red]Mania[/red], attack 1 additional time.",
   "LIHUOWANG2_CARD_LIHUOWANG2_HEITAISUI.title": "Hei Tai Sui",
-  "LIHUOWANG2_CARD_LIHUOWANG2_HEITAISUI.description": "At the start of your turn, [gold]Exhaust[/gold] [blue]1[/blue] card and draw [blue]1[/blue] card.\nIf the [gold]Exhausted[/gold] card is a [red]Curse[/red], gain [blue]3[/blue] [gold]Block[/gold].",
+  "LIHUOWANG2_CARD_LIHUOWANG2_HEITAISUI.description": "At the start of your turn, [gold]Exhaust[/gold] [blue]1[/blue] card and draw [blue]1[/blue] card.\nIf the [gold]Exhausted[/gold] card is a [red]Curse[/red], gain [blue]2[/blue] [gold]Block[/gold].",
   "LIHUOWANG2_CARD_LIHUOWANG2_DAQIAN_NAIL.title": "Da Qian Lu: Armor Splitter",
   "LIHUOWANG2_CARD_LIHUOWANG2_DAQIAN_NAIL.description": "Deal {Damage:diff()} damage.\nLose [red]3[/red] HP.",
   "LIHUOWANG2_CARD_LIHUOWANG2_DAQIAN_NAIL.smartDescription": "Deal {Damage:diff()} damage.\nLose [red]3[/red] HP.",

@@ -4,6 +4,13 @@
   "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient": "[sine]我不看人疼。东西我放下，谁捡起来，谁就得背它的分量——挑吧，别嫌沉。[/sine]",
   "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient.sfx": "event:/sfx/npcs/neow/neow_welcome",
 
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.ancient": "[sine]…依旧…癫狂…很好…\n…继续…保持…[/sine]",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.next": "继续",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-0r.ancient.sfx": "event:/sfx/npcs/neow/neow_welcome",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-1r.char": "别废话了，把力量给我",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-1r.next": "继续",
+  "NEOW.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.1-2r.ancient": "[sine]…出发吧…[/sine]",
+
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient": "哦？你也回高塔来啦，脑袋好些了吗？",
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.next": "回答",
   "DARV.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.char": "我没病！",
@@ -19,7 +26,9 @@
   "OROBAS.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char.disabled": "随你。反正我割自己又不是头一回。（李火旺问句，暂不使用）",
 
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient": "过来吧小道士，我为你准备了礼物。不过在那之前，先把那个红色竹简拿远点。",
+  "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.next": "继续",
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.ancient.sfx": "event:/sfx/npcs/nonupeipe/nonupeipe_giggle",
+  "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-1r.ancient": "让你肚子里的那位出来点吧，我这里有一份为她准备的饰品。",
   "NONUPEIPE.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char.disabled": "躲那么远干什么？我身上就一卷竹简。（李火旺问句，暂不使用）",
 
   "TANX.talk.LIHUOWANG2_CHARACTER_LIHUOWANG2_CHARACTER.0-0r.char": "又是唱戏的。你们这些人，就爱把人当戏看。",
