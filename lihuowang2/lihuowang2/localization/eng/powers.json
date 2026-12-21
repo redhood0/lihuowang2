@@ -38,9 +38,9 @@
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.title": "Jiang Xiang Shou",
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.description": "At the start of your turn, gain [blue]1[/blue] random [gold]Ironclad[/gold] card and set its cost to [blue]0[/blue].",
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.smartDescription": "At the start of your turn, gain [blue]1[/blue] random [gold]Ironclad[/gold] card and set its cost to [blue]0[/blue].",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.title": "Wraith Body",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.description": "Whenever 2 [red]Curses[/red] enter your hand, gain [red]Strength[/red] and [red]Dexterity[/red] equal to stacks.",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.smartDescription": "Whenever 2 [red]Curses[/red] enter your hand, gain [red]Strength[/red] and [red]Dexterity[/red] equal to stacks.",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.title": "Wraith Form",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.description": "Whenever 2 [red]Curses[/red] enter your hand, gain [red]Strength[/red] equal to stacks and {Stretch} [red]Stretch[/red].",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.smartDescription": "Whenever 2 [red]Curses[/red] enter your hand, gain [red]Strength[/red] equal to stacks and {Stretch} [red]Stretch[/red].",
   "LIHUOWANG2_POWER_MONEY_POWER.title": "Copper Coin",
   "LIHUOWANG2_POWER_MONEY_POWER.description": "[gold]Copper Coins[/gold] accumulated by Scatter Coins, up to [blue]99[/blue].",
   "LIHUOWANG2_POWER_MONEY_POWER.smartDescription": "[gold]Copper Coins[/gold] accumulated by Scatter Coins, up to [blue]99[/blue].",
@@ -81,6 +81,6 @@
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.title": "Virtual? Reality",
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.description": "Whenever you [gold]Foresee[/gold], deal [blue]{Amount}[/blue] damage to a random enemy.",
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.smartDescription": "Whenever you [gold]Foresee[/gold], deal [blue]{Amount}[/blue] damage to a random enemy.",
-  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.description": "The [red]Bewilderment[/red] curse can be played: stun a random enemy, gain [blue]1[/blue] Energy and draw [blue]1[/blue] card.",
-  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.smartDescription": "The [red]Bewilderment[/red] curse can be played: stun a random enemy, gain [blue]1[/blue] Energy and draw [blue]1[/blue] card."
+  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.description": "The [red]Bewilderment[/red] curse can be played: [gold]Stun[/gold] ALL enemies, gain [blue]1[/blue] Energy and draw [blue]1[/blue] card.",
+  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.smartDescription": "The [red]Bewilderment[/red] curse can be played: [gold]Stun[/gold] ALL enemies, gain [blue]1[/blue] Energy and draw [blue]1[/blue] card."
 }

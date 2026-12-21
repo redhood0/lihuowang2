@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -18,7 +19,7 @@ namespace lihuowang2.Cards;
 
 // 迷惘：一张诅咒。
 //   · 平时不能打出（IsPlayable 为 false）；
-//   · 持有「迷惘之力」（MiWangZhiLiPower）时**可以主动打出**：随机击晕一个敌人、获得 1 点能量、抽 1 张牌；
+//   · 持有「迷惘之力」（MiWangZhiLiPower）时**可以主动打出**：击晕敌方全体、获得 1 点能量、抽 1 张牌；
 //   · 回合结束时若此牌仍在手牌中：获得 1 层「混乱」（官方 ConfusedPower）；
 //   · 关键字是「消耗」（Exhaust）：**只有被打出时**才进消耗堆，回合结束不会自动消失，
 //     所以它会一直留在手里、每回合结束都触发一次混乱（改前是 Ethereal/虚无，回合结束就自动消耗掉）。
@@ -104,7 +105,7 @@ public class lihuowang2CurseMiWang : ModCardTemplate
     //     而本牌在持有迷惘之力时要能被主动打出。同结构的「炸炉」是永久不可打出，所以它仍然带那个关键字。
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    // 打出（只有持有「迷惘之力」时才可能走到这里）：随机击晕一个敌人 + 获得 1 点能量 + 抽 1 张牌。
+    // 打出（只有持有「迷惘之力」时才可能走到这里）：击晕敌方全体 + 获得 1 点能量 + 抽 1 张牌。
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         Player? player = Owner.Creature.Player;
@@ -113,15 +114,12 @@ public class lihuowang2CurseMiWang : ModCardTemplate
             return;
         }
 
-        // 随机目标必须走引擎的确定性随机流（CombatTargets = 战斗内随机选目标），
-        // 否则联机两边击晕的不是同一个敌人，会直接触发状态校验分歧。
-        //（与模组遗物「朽木如意」击晕那一段完全同一套写法。）
-        Creature? target = player.RunState.Rng.CombatTargets
-            .NextItem(Owner.Creature.CombatState!.HittableEnemies);
-
-        if (target != null)
+        // 击晕敌方全体：先取快照，避免 Stun 改变可攻击列表时在遍历中失效。
+        // 全体效果不依赖随机流，联机两端按同一份敌人列表逐个结算，不会分歧。
+        Creature[] enemies = Owner.Creature.CombatState!.HittableEnemies.ToArray();
+        foreach (Creature enemy in enemies)
         {
-            await CreatureCmd.Stun(target);
+            await CreatureCmd.Stun(enemy);
         }
 
         await PlayerCmd.GainEnergy(EnergyGain, player);

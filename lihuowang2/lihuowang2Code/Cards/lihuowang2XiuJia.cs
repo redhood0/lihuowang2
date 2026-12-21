@@ -14,31 +14,32 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace lihuowang2.Cards;
 
-// 修假（1 费，稀有，技能）：从 3 张「其他角色」的卡牌中选 1 张加入手牌。
+// 修假（0 费，稀有，技能）：从「其他角色」的卡牌中选 1 张加入手牌（未升级 2 选 1，升级后 3 选 1）。
 // 代价：**选中的那张牌**获得【消耗】【虚无】（本牌自己没有任何关键字，打完进弃牌堆，可重复抽到）。
-// 升级：费用 1 → 0（其余不变）。
+// 升级：候选 2 张 → 3 张（费用保持 0）。
 //
 // 实现要点：
 //   · 「其他角色」= 除模组角色 lihuowang2Character 之外所有角色的卡池（ModelDb.AllCharacters 各自的 CardPool），
 //     只取当前解锁状态与单人/多人限制下可用的牌；
-//   · 3 张候选走 CardFactory.GetDistinctForCombat：
+//   · 2/3 张候选走 CardFactory.GetDistinctForCombat：
 //     它会先 FilterForCombat（排除基础/先古/事件牌与不能战斗内生成的牌），
 //     再用引擎确定性随机流 CombatCardGeneration 抽取 —— 多人两端抽到的候选一致；
-//   · 三选一用 CardSelectCmd.FromChooseACardScreen（官方"至多 3 张里挑 1 张"的标准界面，
+//   · 二/三选一用 CardSelectCmd.FromChooseACardScreen（官方"至多 3 张里挑 1 张"的标准界面，
 //     canSkip: false 表示必须选一张）。
 //
 // ⚠ 卡图：images/cards/lihuowang2XiuJia.png（还没有这张图，现在会回落占位图）。
 [RegisterCard(typeof(lihuowang2CardPool))]
 public class lihuowang2XiuJia : ModCardTemplate
 {
-    private const int energyCost = 1;
+    private const int energyCost = 0;
     private const CardType type = CardType.Skill;
     private const CardRarity rarity = CardRarity.Rare;
     private const TargetType targetType = TargetType.Self;
     private const bool shouldShowInCardLibrary = true;
 
-    // 候选张数：从这么多张里选 1 张（FromChooseACardScreen 最多支持 3 张）。
-    private const int ChoiceCount = 3;
+    // 候选张数：未升级 2 选 1，升级后 3 选 1（FromChooseACardScreen 最多支持 3 张）。
+    private const int ChoiceCountBase = 2;
+    private const int ChoiceCountUpgraded = 3;
 
     // 悬停：描述里点名的两个关键字（给的是"选中的那张牌"，不是本牌）。
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
@@ -70,14 +71,15 @@ public class lihuowang2XiuJia : ModCardTemplate
         if (candidates.Count == 0)
             return;
 
-        // 抽 3 张互不相同的候选（返回的是"已归属玩家、属于本场战斗"的可变实例，可直接进手牌）。
+        // 抽 2/3 张互不相同的候选（返回的是"已归属玩家、属于本场战斗"的可变实例，可直接进手牌）。
+        int choiceCount = IsUpgraded ? ChoiceCountUpgraded : ChoiceCountBase;
         List<CardModel> offers = CardFactory
-            .GetDistinctForCombat(player, candidates, ChoiceCount, player.RunState.Rng.CombatCardGeneration)
+            .GetDistinctForCombat(player, candidates, choiceCount, player.RunState.Rng.CombatCardGeneration)
             .ToList();
         if (offers.Count == 0)
             return;
 
-        // 三选一（必须选）：选中的那张加入手牌。
+        // 二/三选一（必须选）：选中的那张加入手牌。
         CardModel? picked = await CardSelectCmd.FromChooseACardScreen(
             choiceContext, offers, player, canSkip: false);
         if (picked == null)
@@ -90,11 +92,5 @@ public class lihuowang2XiuJia : ModCardTemplate
         picked.AddKeyword(CardKeyword.Ethereal);
 
         await CardPileCmd.AddGeneratedCardToCombat(picked, PileType.Hand, player);
-    }
-
-    // 升级：费用 1 → 0。
-    protected override void OnUpgrade()
-    {
-        EnergyCost.UpgradeBy(-1);
     }
 }

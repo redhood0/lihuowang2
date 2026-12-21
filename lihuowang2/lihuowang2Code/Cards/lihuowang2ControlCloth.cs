@@ -30,9 +30,9 @@ public class lihuowang2ControlCloth : ModCardTemplate
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
-    // Plating = 多层护甲层数（6，升级 +2）
+    // Plating = 多层护甲层数（7，升级 +2）
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Plating", 6m)
+        new DynamicVar("Plating", 7m)
     ];
 
     public lihuowang2ControlCloth() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
@@ -49,7 +49,7 @@ public class lihuowang2ControlCloth : ModCardTemplate
             DynamicVars["Plating"].BaseValue, Owner.Creature, this);
     }
 
-    // 升级：多层护甲 6 → 8
+    // 升级：多层护甲 7 → 9
     protected override void OnUpgrade()
     {
         DynamicVars["Plating"].UpgradeValueBy(2);

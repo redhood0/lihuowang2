@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using lihuowang2.Characters;
 using lihuowang2.Powers;
@@ -19,7 +20,7 @@ namespace lihuowang2.Cards;
 public class lihuowang2WangLiangBody : ModCardTemplate
 {
     // 基础耗能
-    private const int energyCost = 3;
+    private const int energyCost = 2;
     // 卡牌类型（能力牌）
     private const CardType type = CardType.Power;
     // 卡牌稀有度
@@ -29,33 +30,40 @@ public class lihuowang2WangLiangBody : ModCardTemplate
     // 是否在卡牌图鉴中显示
     private const bool shouldShowInCardLibrary = true;
 
-    // 悬停提示：魍魉之躯效果
+    // 悬停提示：魍魉形态效果，以及描述里点名的官方能力「力量」「拉伸」
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
-        [HoverTipFactory.FromPower<WangLiangBodyPower>()];
+    [
+        HoverTipFactory.FromPower<WangLiangBodyPower>(),
+        HoverTipFactory.FromPower<StrengthPower>(),
+        HoverTipFactory.FromPower<StretchPower>()
+    ];
 
     // 卡图资源。对应 lihuowang2/images/cards/lihuowang2WangLiangBody.png（缺失时用占位图）。
     public override CardAssetProfile AssetProfile => new(
         PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
-    // 数值：Power = 每 2 张诅咒获得的力量与敏捷各多少（1，升级 +1 → 2，两者同步提升）。
+    // 数值：Power = 每 2 张诅咒获得的力量（1，升级 +1 → 2）；
+    // Stretch = 同时获得的拉伸（3，升级 +2 → 5）。
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DynamicVar("Power", 1m)
+        new DynamicVar("Power", 1m),
+        new DynamicVar("Stretch", 3m)
     ];
 
     public lihuowang2WangLiangBody() : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)
     {
     }
 
-    // 打出：施加魍魉之躯
+    // 打出：施加魍魉形态
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<WangLiangBodyPower>(choiceContext, Owner.Creature,
             DynamicVars["Power"].BaseValue, Owner.Creature, this);
     }
 
-    // 升级：力量 1 → 2
+    // 升级：力量 1 → 2，拉伸 3 → 5
     protected override void OnUpgrade()
     {
         DynamicVars["Power"].UpgradeValueBy(1);
+        DynamicVars["Stretch"].UpgradeValueBy(2);
     }
 }

@@ -39,7 +39,7 @@ public class lihuowang2ZiHuiJianZhan : ModCardTemplate
 
     // 数值：Damage = 伤害（6，升级 +2 → 8）；ShaQi = 获得煞气（1，升级 +1 → 2）。
     protected override IEnumerable<DynamicVar> CanonicalVars => [
-        new DamageVar(5m, ValueProp.Move),
+        new DamageVar(6m, ValueProp.Move),
         new DynamicVar("ShaQi", 1m)
     ];
 

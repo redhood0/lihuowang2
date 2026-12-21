@@ -38,9 +38,9 @@
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.title": "将相首",
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.description": "回合开始时，随机获得1张[gold]铁甲战士[/gold]的卡牌并将其费用变为0。",
   "LIHUOWANG2_POWER_JIANG_XIANG_SHOU_POWER.smartDescription": "回合开始时，随机获得1张[gold]铁甲战士[/gold]的卡牌并将其费用变为0。",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.title": "魍魉之躯",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.description": "每有 2 张[red]诅咒[/red]牌进入你的手牌，获得层数点[red]力量[/red]和层数点[red]敏捷[/red]。",
-  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.smartDescription": "每有 2 张[red]诅咒[/red]牌进入你的手牌，获得层数点[red]力量[/red]和层数点[red]敏捷[/red]。",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.title": "魍魉形态",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.description": "每有 2 张[red]诅咒[/red]牌进入你的手牌，获得层数点[red]力量[/red]和{Stretch}点[red]拉伸[/red]。",
+  "LIHUOWANG2_POWER_WANG_LIANG_BODY_POWER.smartDescription": "每有 2 张[red]诅咒[/red]牌进入你的手牌，获得层数点[red]力量[/red]和{Stretch}点[red]拉伸[/red]。",
   "LIHUOWANG2_POWER_MONEY_POWER.title": "铜钱",
   "LIHUOWANG2_POWER_MONEY_POWER.description": "撒币累积的[gold]铜钱[/gold]，最多 [blue]99[/blue] 枚。",
   "LIHUOWANG2_POWER_MONEY_POWER.smartDescription": "撒币累积的[gold]铜钱[/gold]，最多 [blue]99[/blue] 枚。",
@@ -57,8 +57,8 @@
   "LIHUOWANG2_POWER_LIHUOWANG2_DANYANGZI_POWER.description": "智商受丹阳子影响，在你的回合开始时失去[blue]1[/blue]点[gold]能量[/gold]，每回合额外失去[blue]1[/blue]点。无法移除。",
   "LIHUOWANG2_POWER_LIHUOWANG2_DANYANGZI_POWER.smartDescription": "智商受丹阳子影响，在你的回合开始时失去[blue]1[/blue]点[gold]能量[/gold]，每回合额外失去[blue]1[/blue]点。无法移除。",
   "LIHUOWANG2_POWER_LIHUOWANG2_STONE_BOOK_POWER.title": "天书",
-  "LIHUOWANG2_POWER_LIHUOWANG2_STONE_BOOK_POWER.description": "在你的回合结束时，每层获得[blue]5[/blue]点[gold]格挡[/gold]。",
-  "LIHUOWANG2_POWER_LIHUOWANG2_STONE_BOOK_POWER.smartDescription": "在你的回合结束时，每层获得[blue]5[/blue]点[gold]格挡[/gold]。",
+  "LIHUOWANG2_POWER_LIHUOWANG2_STONE_BOOK_POWER.description": "在你的回合结束时，每层获得[blue]6[/blue]点[gold]格挡[/gold]。",
+  "LIHUOWANG2_POWER_LIHUOWANG2_STONE_BOOK_POWER.smartDescription": "在你的回合结束时，每层获得[blue]6[/blue]点[gold]格挡[/gold]。",
   "LIHUOWANG2_POWER_LIHUOWANG2_GONGZHU_POWER.title": "李岁·公主",
   "LIHUOWANG2_POWER_LIHUOWANG2_GONGZHU_POWER.description": "每个回合开始时：获得[blue]1[/blue]层[gold]人工制品[/gold]与[blue]1[/blue]枚[gold]铜钱[/gold]，并将一张[blue]0[/blue]费[blue]黑太岁[/blue]加入手牌。",
   "LIHUOWANG2_POWER_LIHUOWANG2_GONGZHU_POWER.smartDescription": "每个回合开始时：获得[blue]1[/blue]层[gold]人工制品[/gold]与[blue]1[/blue]枚[gold]铜钱[/gold]，并将一张[blue]0[/blue]费[blue]黑太岁[/blue]加入手牌。",
@@ -81,6 +81,6 @@
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.title": "虚拟？现实",
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.description": "每当你[gold]预见[/gold]，对一个随机敌人造成[blue]{Amount}[/blue]点伤害。",
   "LIHUOWANG2_POWER_VIRTUAL_REALITY_POWER.smartDescription": "每当你[gold]预见[/gold]，对一个随机敌人造成[blue]{Amount}[/blue]点伤害。",
-  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.description": "[red]迷惘[/red]可以被主动打出：随机击晕一个敌人，获得[blue]1[/blue]点能量并抽[blue]1[/blue]张牌。",
-  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.smartDescription": "「迷惘」可以被主动打出：随机击晕一个敌人，获得[blue]1[/blue]点能量并抽[blue]1[/blue]张牌。"
+  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.description": "[red]迷惘[/red]可以被主动打出：[gold]击晕[/gold]所有敌人，获得[blue]1[/blue]点能量并抽[blue]1[/blue]张牌。",
+  "LIHUOWANG2_POWER_MI_WANG_ZHI_LI_POWER.smartDescription": "「迷惘」可以被主动打出：[gold]击晕[/gold]所有敌人，获得[blue]1[/blue]点能量并抽[blue]1[/blue]张牌。"
 }

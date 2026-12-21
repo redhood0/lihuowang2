@@ -1,9 +1,13 @@
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -12,19 +16,53 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace lihuowang2.Powers;
 
-// 魍魉之躯：每有 2 张诅咒牌进入自己的手牌，获得 amount 点力量和 amount 点敏捷。
+// 魍魉形态：每有 2 张诅咒牌进入自己的手牌，获得力量与拉伸（分别由卡牌的 Power / Stretch 决定）。
 [RegisterPower]
 public class WangLiangBodyPower : ModPowerTemplate
 {
     // 类型：Buff
     public override PowerType Type => PowerType.Buff;
-    // 叠加：Counter，层数 = 每 2 张诅咒给予的力量
+    // 叠加：Counter，层数 = 每 2 张诅咒给予的力量（卡牌侧 1，升级 2）。
+    // 拉伸不能像力量那样直接塞额外字段进 Power（战斗内快照只存 {id, amount}，其它字段不同步），
+    // 所以按层数确定性推导：1 层 → 3 点拉伸，2 层 → 5 点拉伸（升级），联机两端一致。
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    private const decimal StretchBase = 3m;
+    private const decimal StretchPerUpgrade = 2m;
+
+    private decimal StretchAmount => Amount <= 1m
+        ? StretchBase
+        : StretchBase + (Amount - 1m) * StretchPerUpgrade;
+
+    // 描述里用 {Stretch} 显示当前拉伸值；dumb 悬停只注入 Amount 等通用变量，
+    // 所以覆写 Description 把本能力的 DynamicVars 也加进去（同 CrazyPower）。
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new IntVar("Stretch", StretchBase)
+    ];
+
+    public override LocString Description
+    {
+        get
+        {
+            LocString description = base.Description;
+            DynamicVars["Stretch"].BaseValue = StretchAmount;
+            DynamicVars.AddTo(description);
+            return description;
+        }
+    }
 
     // 已「进入手牌」的诅咒计数（满 2 张结算一次并清零）。
     // 故意不加 [SavedProperty]：该特性只对遗物生效（战斗内 Power 只有 {id, amount} 进快照），
     // 加了也不会被存档或同步，反而误导后人。详见 DanLuPower 里同一条注释。
     private int _curseEnteredHand;
+
+    // 悬停提示：描述里点名的官方能力「力量」「拉伸」
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+    [
+        HoverTipFactory.FromPower<StrengthPower>(),
+        HoverTipFactory.FromPower<StretchPower>()
+    ];
 
     // 图标先用现成 Heitaisui 占位，有正式图后替换路径
     public override PowerAssetProfile AssetProfile => new(
@@ -55,10 +93,10 @@ public class WangLiangBodyPower : ModPowerTemplate
 
         _curseEnteredHand = 0;
         Flash();
-        // 该钩子没有 PlayerChoiceContext，施加力量/敏捷本身也不会产生玩家选择，
+        // 该钩子没有 PlayerChoiceContext，施加力量/拉伸本身也不会产生玩家选择，
         // 所以用 ThrowingPlayerChoiceContext（模组里其他无上下文钩子也是这么写的）。
-        // 力量与敏捷各给 Amount 点（Amount = 层数，卡牌侧基础 1、升级后 2）。
+        // 力量给 Amount 点（层数，卡牌侧 1 / 升级 2），拉伸给推导出的 3 / 5 点。
         await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Owner, base.Amount, Owner, null);
-        await PowerCmd.Apply<DexterityPower>(new ThrowingPlayerChoiceContext(), Owner, base.Amount, Owner, null);
+        await PowerCmd.Apply<StretchPower>(new ThrowingPlayerChoiceContext(), Owner, StretchAmount, Owner, null);
     }
 }
