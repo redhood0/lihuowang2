@@ -173,6 +173,8 @@ This file is for project-specific instructions that DodWork and AI agents should
 
 - ⚠ 实测坑（2026-10-03）：**没注册 `TouchOfOrobas` 映射时，欧洛巴斯之触会把初始遗物「心素」直接换成原版的先祖遗物（头环）**，
   而不是模组自己的先祖遗物。加上 `[RegisterTouchOfOrobasRefinement(typeof(lihuowang2Relic_YijiXinsu))]` 后正常。
+- ⚠ 实测坑（2026-12-24）：**初始卡带「永恒」附魔（如官方 `TezcatarasEmber` 会给卡加 `CardKeyword.Eternal`）时，`CardModel.IsRemovable` 为 false → `IsTransformable` 为 false → `ArchaicTooth.AfterObtained` 调 `CardCmd.Transform` 直接抛异常，黑太岁无法超越成岁岁公主**；此外附魔若对先古卡不满足 `CanEnchant`，RitsuLib 复制附魔时 `CardCmd.Enchant` 也会抛。
+  已在 `Patches/ArchaicToothEnchantedHeitaisuiPatch.cs` 里给 `ArchaicTooth.AfterObtained` / `SetupForPlayer` 打前缀：针对本模组初始卡先摘掉 `Eternal`、再清掉不兼容的附魔，保证超越完成（兼容的附魔仍由 RitsuLib 带过去）。
 - 先祖稀有度不进普通掉落池：卡 `CardRarity.Ancient`、遗物 `RelicRarity.Ancient`；
   先祖遗物的 `MerchantCost` 是 `999999999`（商店按 Common/Rare/Shop 取，所以也不会进商店）。
 - 参考：`Cards/Lihuowang2Heitaisui.cs`（黑太岁 → 岁岁公主）、`Relics/lihuowang2Relic_Xinsu.cs`（心素 → 一炁·心素）。

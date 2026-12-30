@@ -71,6 +71,12 @@ public partial class Entry
         // 打不上只会保持官方行为（内部已 try/catch + 日志），不影响其它功能。
         FoulPotionHitsXiuZhenMinionsPatch.Apply(Logger);
 
+        // 补丁：「黑太岁」带附魔（如「特兹卡塔拉的余烬」加的 Eternal）时，
+        // CardModel.IsTransformable 为 false，古老牙齿超越成「岁岁公主」会抛异常中断。
+        // 这里只在超越前摘掉 Eternal / 清理不兼容的附魔，保证超越能完成。
+        // 打不上只会保持官方行为（内部已 try/catch + 日志）。
+        ArchaicToothEnchantedHeitaisuiPatch.Apply(Logger);
+
         // 注：曾经给「怜悯」的灼烧做过"可指定友方目标并给目标回血"（6 个 vanilla 补丁），已按需求回退，
         // 现在灼烧回到官方行为（不可指定目标，打出后固定回自己血）；相关经验记在 AGENTS.md 的"补丁备忘"里。
 
